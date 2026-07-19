@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<!-- saved from url=(1273)https://app.ardalio.com/wtswk?lang=en&dateNumberFormat=en-us&isPrimaryLanguage=true&pageId=masterPage&compId=tpaWorker_44&viewerCompId=tpaWorker_44&siteRevision=4&viewMode=site&deviceType=desktop&locale=en&tz=Asia%2FKolkata&regionalLanguage=en&endpointType=worker&instance=TMPx2uhfpB0VymimeyrR3HG3RMu2B34qlJSWy1peE3s.eyJpbnN0YW5jZUlkIjoiOWQ4MTkxZTEtZjMyMC00MWQxLTg3NzMtOGM0YmNkODdkM2RlIiwiYXBwRGVmSWQiOiIxMmNhMmZkNi1hNGM5LWI5MWYtYWU2Yy05NDg2OGIyYThmMWMiLCJzaWduRGF0ZSI6IjIwMjUtMDYtMDlUMTU6Mjg6MjkuNTIyWiIsImRlbW9Nb2RlIjpmYWxzZSwiYWlkIjoiMGFiMjk3MmYtMjdiMy00ZDU2LTk4MjUtNDY4NTU3OGY4MDYwIiwic2l0ZU93bmVySWQiOiIwZmI0NmEyNy02MWUzLTRkMjUtOWMzZi0wYTEzNzJmYzdkM2MiLCJicyI6IlVYVlNKWmhYZFhQMmNYeEo2bjlqWEJBa1ZZclFLbXoxNDJNcE9FRTdsc28iLCJzY2QiOiIyMDIwLTA2LTI1VDEzOjQ3OjA4LjI1MFoifQ&currency=INR&currentCurrency=INR&commonConfig=%7B%22brand%22%3A%22wix%22%2C%22host%22%3A%22VIEWER%22%2C%22bsi%22%3A%22674f7945-3ee9-47ff-ab94-c235656499da%7C3%22%2C%22siteRevision%22%3A%224%22%2C%22branchId%22%3A%2284fba786-eb5b-4733-9bb0-2aab3cdd5bf5%22%2C%22renderingFlow%22%3A%22NONE%22%2C%22language%22%3A%22en%22%2C%22locale%22%3A%22en-us%22%2C%22BSI%22%3A%22674f7945-3ee9-47ff-ab94-c235656499da%7C3%22%7D&currentRoute=.%2Fchennai-bus-traveller-van-rental&vsi=8b32731a-eea2-4db7-9a46-526383651082 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="referrer" content="no-referrer">
+<title></title>
+
+<script type="text/javascript" src="./wix.min.js.download"></script>
+<script>
+
+var wts7 = {};
+var WORKER_DATA = {};
+var version_number =  "8.387";
+var alias = "2042569";
+var db = "12";
+var status = "0";
+var test_mode = "no";
+var uses_embedded_script = "no";
+var app_url = "app.ardalio.com";
+var parentOrigin;
+
+try{
+   const referrer = document.referrer;
+   const referrerUrl = new URL(referrer);
+   parentOrigin = referrerUrl.origin;
+}
+catch(e){ 
+   parentOrigin = "*";
+}
+
+if (document.readyState === "loading") {
+   document.addEventListener("DOMContentLoaded", function() {
+      checkForEmbeddedScript();
+      initializeWorker(); 
+   });
+} 
+else {
+   checkForEmbeddedScript();
+   initializeWorker(); 
+}
+
+///////////////////////////////////
+function checkForEmbeddedScript(){
+
+   window.parent.postMessage(alias+" worker loaded", parentOrigin);
+
+   const timeout = setTimeout(function() {
+      console.log("No embedded script / uses_embedded_script is at "+uses_embedded_script);
+      if (uses_embedded_script == ""){
+         console.log("set no embedded script");
+         const data = new URLSearchParams({
+             action: "set_embedded_script",
+             alias: alias,
+             value: "no",
+             prev_value: uses_embedded_script
+         }).toString();
+         navigator.sendBeacon("https://"+app_url+"/wixStatsAjax.pl", data);
+      }
+      uses_embedded_script = "no";
+      initializeWorker();
+   }, 5000);
+
+   window.addEventListener("message", function(event) {    
+      if (event.data == alias+" embedded script OK"){
+         console.log("embedded script OK");
+         clearTimeout(timeout);
+         if (uses_embedded_script != "yes"){
+            console.log("set embedded script to OK");
+            const data = new URLSearchParams({
+                action: "set_embedded_script",
+                alias: alias,
+                value: "yes",
+                prev_value: uses_embedded_script
+            }).toString();
+console.log("set_embedded_script to yes");
+            navigator.sendBeacon("https://"+app_url+"/wixStatsAjax.pl", data);
+         }
+      }
+   });
+}
+
+
+/////////////////////////////
+function initializeWorker(){
+
+   if (Wix.Worker.Utils.getViewMode() != "site"){
+      return;
+   }
+
+   if (["1","2","3","4","5","9","13","14"].includes(status) || test_mode == "yes"){
+      Wix.Worker.addEventListener(Wix.Events.PAGE_NAVIGATION, function() {
+         window.location.reload();
+      });
+   }
+
+   Wix.Worker.addEventListener(Wix.Events. MEMBER_DETAILS_UPDATED, function(event) {
+      var data = new URLSearchParams();
+      var STORAGE = {};
+      try{
+         var STORAGE_JSON = localStorage.getItem("STORAGE_JSON_" + alias);
+         if (STORAGE_JSON) {
+            try {
+               STORAGE = JSON.parse(STORAGE_JSON);
+            }
+            catch (e) {}
+         }
+      } 
+      catch (e) {}
+      data.append("action", "member_edit");
+      data.append("alias", alias);
+      data.append("db", db);
+      data.append("visitor_id", STORAGE.visitor_id);
+      data.append("data", JSON.stringify(event));
+      navigator.sendBeacon("https://"+app_url+"/wixStatsAjax.pl", data);
+   });
+
+   if (uses_embedded_script == "yes"){
+      Wix.Worker.getSiteInfo( function(siteInfo) {
+         wts7.referer = siteInfo.referer || siteInfo.referrer || "";
+         Wix.Worker.currentMember( function(member) {
+            if (member && member.id){
+               wts7.user_id = member.id;
+            }
+            WORKER_DATA = {
+               type: "workerData",
+               value: wts7
+            };
+//console.log("worker sends message to main script with user_id = "+wts7.user_id);
+            window.parent.postMessage(WORKER_DATA, parentOrigin);  
+         });
+      });
+   }
+   else{
+      // get all info and launch LogServer to record
+      Wix.Worker.getSiteInfo( function(siteInfo) {
+         wts7.url = siteInfo.url || "";
+         wts7.title = siteInfo.pageTitle || "";
+     //    wts7.page_name = wts7.title;  
+         wts7.referer = siteInfo.referer || siteInfo.referrer || "";
+         wts7.uses_embedded_script = uses_embedded_script;
+         Wix.Worker.currentMember( function(member) {
+            if (member && member.id){
+               wts7.user_id = member.id;
+            }
+if (! wts7.url){
+   wixWorkerDebug7("WixStatsWorker gets no URL / siteInfo = "+JSON.stringify(siteInfo));
+}
+            printWorker();
+         });
+      }); 
+   }
+
+}
+
+////////////////////////
+function printWorker(){
+
+console.log("printWorker / 9d8191e1-f320-41d1-8773-8c4bcd87d3de / "+alias);
+
+if (! wts7.url){
+   wixWorkerDebug7("WixStatsWorker sends no URL");
+}
+
+   wts7.origin = "WixStatsWorker";
+   wts7.user_status = "regular";
+   wts7.params = "wix";
+   wts7.invisible = "yes";
+
+   var wts=document.createElement("script");
+   wts.async=true;
+   wts.src="https://"+app_url+"/log7.js";
+   document.head.appendChild(wts);
+   wts.onload = function(){ wtslog7(alias,db,"","","","","WixStatsWorker"); };
+
+}
+
+
+/////////////////////////////////////////////
+function wixWorkerDebug7(e_text, e_object) {
+    console.log("error: " + e_text);
+    var errData = new URLSearchParams();
+    errData.append("e_text", e_text);
+    if (e_object) {
+      errData.append("e_object", e_object.toString() + " / e name: " + e_object.name + " e message: " + e_object.message);
+    }
+    errData.append("referrer", document.referrer);
+    errData.append("url", document.URL);
+    errData.append("version", version_number);
+console.log("wixWorkerDebug7 sends beacon with text "+e_text);
+    navigator.sendBeacon("https://"+app_url+"/beacon_e.pl", errData);
+    return;
+}
+
+</script>
+<style wix-style="">.Title{ font:normal normal normal 22px/1.41em raleway,sans-serif; } .Menu{ font:normal normal normal 14px/1.79em avenir-lt-w01_35-light1475496,sans-serif; } .Page-title{ font:normal normal normal 28px/1.375em raleway,sans-serif; } .Heading-XL{ font:normal normal normal 88px/1.2em raleway,sans-serif; } .Heading-L{ font:normal normal normal 72px/1.25em raleway,sans-serif; } .Heading-M{ font:normal normal normal 50px/1.34em raleway,sans-serif; } .Heading-S{ font:normal normal normal 40px/1.35em raleway,sans-serif; } .Body-L{ font:normal normal normal 20px/1.67em avenir-lt-w01_35-light1475496,sans-serif; } .Body-M{ font:normal normal normal 18px/1.75em avenir-lt-w01_35-light1475496,sans-serif; } .Body-S{ font:normal normal normal 15px/1.875em avenir-lt-w01_35-light1475496,sans-serif; } .Body-XS{ font:normal normal normal 14px/1.79em avenir-lt-w01_35-light1475496,sans-serif; } }</style><link type="text/css" rel="stylesheet" href="./fonts.mjtd3c8n2u3hi9zejjn2.css"><link type="text/css" rel="stylesheet" href="./google.llj7u9yvj7k0dtoedoeb.css"><link type="text/css" rel="stylesheet" href="./wixMadefor.lhwa62d5phtg3i69bmvs.css"><style>:focus {
+    outline: none;
+}
+
+.js-focus-visible .focus-visible:focus,
+.js-focus-visible .focus-visible:focus ~ .wixSdkShowFocusOnSibling
+{
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 1px 2px #3899EC;
+}
+</style><script src="./focus-visible.min.js.download" id="dynamic_script_FOCUS_VISIBLE"></script><script async="" src="./log7.js.download"></script><script async="" src="./log7.js.download"></script></head>
+<body class="js-focus-visible">
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'94d1a8c0eecd8875',t:'MTc0OTQ4MjkxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border: none; visibility: hidden;" src="./saved_resource.html"></iframe>
+</body></html>
